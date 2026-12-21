@@ -1,147 +1,51 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>OUR PIXEL UNIVERSE — A little RPG made from our story</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIGANYM QUEST — How well do you know her?</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&display=swap');
-:root{--ink:#17252c;--cream:#f6edda;--mint:#a9d6bd;--blue:#7ca9c2;--gold:#f2c66d;--dark:#253b43}
-*{box-sizing:border-box}body{margin:0;background:#18272e;color:var(--cream);font-family:'Nunito',sans-serif;min-height:100vh;display:grid;place-items:center;padding:14px}
-button{font:inherit;cursor:pointer;border:0}.shell{width:min(1040px,100%);background:#243940;border:5px solid #101b20;box-shadow:0 0 0 4px #4f6c6d,0 18px 60px #0008;padding:12px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 4px 12px}.logo{font:10px 'Press Start 2P';line-height:1.8;color:#f4d18a}.sub{font-size:12px;color:#b8d0c7}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{background:#e9d7ad;color:#26363b;padding:9px 12px;border:3px solid #9d895f;box-shadow:0 3px 0 #0f1d22;font-weight:900;font-size:12px}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0f1d22}.btn.alt{background:#9ec8b4;border-color:#648c79}.btn.dark{background:#405a61;color:#fff;border-color:#18272e}
-.game-wrap{position:relative;background:#8bb4a1;border:5px solid #101b20;overflow:hidden;aspect-ratio:16/9;min-height:260px}
-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
-.hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}.pill{background:#17252cdd;border:2px solid #e9d7ad;padding:7px 9px;font:8px 'Press Start 2P';line-height:1.7;max-width:48%}
-.dialog{position:absolute;left:3%;right:3%;bottom:3%;background:#f4ead2;color:#26363b;border:4px solid #18272e;box-shadow:0 4px 0 #0007;padding:13px;min-height:96px;display:none}.dialog.show{display:block}.who{font:9px 'Press Start 2P';color:#547c70;margin-bottom:9px}.say{font-size:14px;font-weight:800;line-height:1.45}.choices{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.choice{background:#d5e5d6;border:2px solid #688b7a;padding:7px 10px;color:#1f3539;font-weight:900;font-size:12px}
-.bottom{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin-top:10px}.panel{background:#1a2b31;border:3px solid #405a61;padding:10px;min-height:85px}.panel h3{font:8px 'Press Start 2P';color:#f2c66d;margin:0 0 10px}.panel p{font-size:12px;line-height:1.45;margin:4px 0;color:#d8e5d9}.keys{font-size:11px;color:#b9d1c6;line-height:1.6}
-#start{position:absolute;inset:0;background:linear-gradient(#17252cdd,#17252ceF);display:flex;align-items:center;justify-content:center;padding:18px;z-index:4}.startcard{max-width:650px;text-align:center}.startcard h1{font:clamp(14px,2vw,22px) 'Press Start 2P';line-height:1.7;color:#f2c66d}.startcard p{line-height:1.6;color:#e6e5d5}.select{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}.char{width:105px;background:#304950;color:#fff;border:3px solid #607b7a;padding:8px}.char.selected{border-color:#f2c66d;background:#49645d}.avatar{font-size:31px;display:block;margin-bottom:5px}.char b{font-size:11px}.nameinput{background:#f6edda;border:3px solid #8a9e8a;padding:9px;width:190px;font-weight:800}
-.modal{position:absolute;inset:0;background:#101b20dd;z-index:5;display:none;place-items:center;padding:15px}.modal.show{display:grid}.modalbox{background:#f4ead2;color:#26363b;border:4px solid #17252c;padding:16px;max-width:600px;width:100%;max-height:90%;overflow:auto}.modalbox h2{font:12px 'Press Start 2P';line-height:1.7;color:#537e6c}.modalbox p,.modalbox li{font-size:13px;line-height:1.5}.itemgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.item{background:#d9e7d8;border:2px solid #7d9d87;padding:9px;font-size:12px}.item strong{display:block;margin-bottom:4px}.mobile{display:none;justify-content:space-between;align-items:center;margin-top:8px}.dpad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,38px);gap:4px}.dpad button,.interact{background:#9fc7b3;color:#1a3035;border:3px solid #5c8373;font-weight:900}.dpad button:nth-child(1){grid-column:2}.dpad button:nth-child(2){grid-column:1;grid-row:2}.dpad button:nth-child(3){grid-column:2;grid-row:2}.dpad button:nth-child(4){grid-column:3;grid-row:2}.interact{padding:10px 18px}.toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:#17252cee;border:3px solid #f2c66d;padding:12px;font:9px 'Press Start 2P';line-height:1.7;text-align:center;display:none;z-index:3}.toast.show{display:block}
-@media(max-width:650px){body{padding:0}.shell{border-width:3px;padding:7px}.logo{font-size:8px}.game-wrap{aspect-ratio:4/3;min-height:300px}.bottom{grid-template-columns:1fr 1fr}.bottom .panel:last-child{grid-column:1/-1}.mobile{display:flex}.dialog{min-height:105px}.say{font-size:13px}.pill{font-size:7px}}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap');
+:root{--night:#17252c;--panel:#243940;--cream:#f6edda;--mint:#a9d6bd;--gold:#f2c66d;--blue:#7ca9c2;--pink:#dba6a6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#36545a,#17252c 65%);color:var(--cream);font-family:Nunito,sans-serif;padding:18px;display:grid;place-items:center}
+button{font:inherit;cursor:pointer}.shell{width:min(980px,100%);background:var(--panel);border:5px solid #0d171b;box-shadow:0 0 0 4px #56716c,0 18px 60px #0008;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.logo{font:clamp(10px,1.7vw,15px) 'Press Start 2P';color:var(--gold);line-height:1.8}.tag{font-size:12px;color:#c4d9cf}.stats{display:flex;gap:8px;flex-wrap:wrap}.badge{background:#17272d;border:2px solid #617c75;padding:8px 10px;font:8px 'Press Start 2P';line-height:1.7}
+.stage{background:#17272d;border:4px solid #0d171b;min-height:430px;position:relative;overflow:hidden;padding:22px}.pixel-sky{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(90deg,transparent 95%,#b6d6bf 95%),linear-gradient(transparent 95%,#b6d6bf 95%);background-size:32px 32px;pointer-events:none}.content{position:relative;z-index:1;max-width:760px;margin:auto}.eyebrow{font:8px 'Press Start 2P';color:var(--mint);line-height:1.8}.title{font:clamp(15px,2.5vw,24px) 'Press Start 2P';line-height:1.7;color:var(--gold);margin:12px 0}.lead{font-size:15px;line-height:1.6;color:#e5e7d9}.hero-select{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}.hero{background:#2b454c;color:#fff;border:3px solid #607b7a;padding:12px;width:130px}.hero.active{border-color:var(--gold);background:#425f59}.hero span{display:block;font-size:36px;margin-bottom:7px}.hero b{font-size:12px}.name{padding:11px;border:3px solid #819a8b;background:var(--cream);font-weight:900;width:min(260px,100%);margin:5px}
+.btn{background:var(--gold);color:#26363b;border:3px solid #9d895f;padding:11px 16px;font-weight:1000;box-shadow:0 4px 0 #0c171b}.btn.alt{background:var(--mint);border-color:#648c79}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0c171b}.center{text-align:center}.question-card{background:#f4ead2;color:#26363b;border:4px solid #718d7d;padding:18px;box-shadow:0 5px 0 #0b1519;margin:16px 0}.qmeta{font:8px 'Press Start 2P';color:#5d806d;line-height:1.8}.question{font-size:clamp(17px,2.4vw,22px);font-weight:1000;line-height:1.4;margin:12px 0}.quote{background:#e4dcc6;border-left:4px solid #c79e55;padding:10px 12px;font-size:13px;line-height:1.5;font-style:italic}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.answer{background:#dbe7d9;border:3px solid #8aa18c;padding:12px;text-align:left;font-weight:900;color:#26363b;min-height:58px}.answer:hover{background:#c5dccb}.answer:disabled{opacity:.75;cursor:default}.answer.correct{background:#a9d6bd;border-color:#3f8062}.answer.wrong{background:#e4b7ad;border-color:#a45d53}.feedback{margin-top:14px;padding:13px;background:#e8dfc9;color:#26363b;border:3px solid #c4a96c;line-height:1.55;font-weight:800;display:none}.feedback.show{display:block}.feedback small{display:block;font-weight:700;margin-top:7px;color:#536b60}.progress{height:12px;background:#0e1a1f;border:2px solid #617c75;margin:12px 0 18px}.progress>div{height:100%;background:var(--gold);width:0;transition:width .25s}.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.world{background:#2a444b;border:3px solid #617c75;padding:12px;min-height:100px}.world.done{border-color:var(--gold);background:#3b554c}.world strong{display:block;color:var(--gold);font:8px 'Press Start 2P';line-height:1.8;margin-bottom:8px}.world span{font-size:12px;color:#d6e3d8}.result{font:clamp(15px,2vw,20px) 'Press Start 2P';color:var(--gold);line-height:1.8;margin:18px 0}.hidden{display:none!important}
+@media(max-width:600px){body{padding:0}.shell{border-width:3px;padding:8px}.stage{padding:14px;min-height:470px}.answers{grid-template-columns:1fr}.badge{font-size:7px}.lead{font-size:14px}}
 </style></head>
 <body><main class="shell">
-<header class="top"><div><div class="logo">OUR PIXEL UNIVERSE</div><div class="sub">A little RPG made from our story · build 01</div></div><div class="actions">
-<button class="btn" id="mapBtn">MAP</button><button class="btn" id="bagBtn">INVENTORY</button><button class="btn" id="achBtn">ACHIEVEMENTS</button><button class="btn dark" id="soundBtn">♫ ON</button><button class="btn dark" id="resetBtn">RESET</button></div></header>
-<div class="game-wrap"><canvas id="game" width="640" height="360"></canvas>
-<div class="hud"><div class="pill" id="zoneLabel">WORLD 01 · THE BEGINNING</div><div class="pill" id="status">LV 01 · MEMORY 0/5</div></div>
-<div class="toast" id="toast"></div>
-<div class="dialog" id="dialog"><div class="who" id="who"></div><div class="say" id="say"></div><div class="choices" id="choices"></div></div>
-<div id="start"><div class="startcard"><h1>WELCOME TO<br>OUR PIXEL UNIVERSE</h1><p>Одна переписка. Несколько миров. И куча причин сказать «ИЕМААА».</p><p><b>Выбери своего героя</b></p><div class="select" id="select"></div><p><input class="nameinput" id="playerName" maxlength="14" placeholder="Имя персонажа" value="Explorer"></p><button class="btn alt" id="startBtn">START ADVENTURE ▶</button><p style="font-size:10px">Управление: WASD / стрелки · E или Enter — взаимодействие</p></div></div>
-<div class="modal" id="modal"><div class="modalbox" id="modalbox"></div></div>
-</div>
-<div class="mobile"><div class="dpad"><button data-move="up">▲</button><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div><button class="interact" id="touchInteract">TALK / ACTION</button></div>
-<div class="bottom">
-<section class="panel"><h3>ACTIVE QUEST</h3><p id="quest">Поговори с хранителем у входа.</p></section>
-<section class="panel"><h3>FIELD NOTES</h3><p id="note">Иногда главное задание — просто быть рядом и не мешать отдыхать.</p></section>
-<section class="panel"><h3>CONTROLS</h3><div class="keys">WASD / ← ↑ ↓ → — move<br>E / Enter / Space — talk · M — map · I — inventory</div></section>
-</div></main>
+<header><div><div class="logo">AIGANYM QUEST</div><div class="tag">A pixel adventure · How well do you know her?</div></div><div class="stats"><div class="badge" id="xp">XP 000</div><div class="badge" id="hearts">♥ ♥ ♥</div></div></header>
+<section class="stage"><div class="pixel-sky"></div><div class="content" id="screen"></div></section>
+<div class="footer"><div class="tag">WASD не нужны · выбери ответ и проверь свою память</div><button class="btn alt" id="mapBtn">WORLD MAP</button></div>
+</main>
 <script>
 (()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const TILE=32, W=20,H=11;
-const zones=[
-{name:'WORLD 01 · THE BEGINNING',title:'Площадь первого сообщения',bg:'#8bb4a1',ground:'#7aa98e',quest:'Поговори с Хранителем начала и найди первый Memory Fragment.',note:'27 октября: «Коркпаймыз Кудайга сенемыз» — и тревога чуть отпускает.',npc:[{x:9,y:4,name:'Хранитель начала',icon:'🧑🏻‍💻',text:'Сначала было обычное «Туснднба сен лабканы». Потом — целый мир. Помнишь, чем закончилась утренняя тревога?',choices:['«Шукыр Аллааа»','«Потом расслабон»','«Конец моей карьере»'],correct:0,explain:'Да. После сдачи он написал: «Шукыр Аллааа айганыыыым» и «Я тебя обожаю…».',reward:'Первый фрагмент памяти'}]},
-{name:'WORLD 02 · MEMORY TOWN',title:'Memory Town',bg:'#a9b9a2',ground:'#8ca58b',quest:'Найди посылку и вспомни, что так обрадовало героя.',note:'В тот день пришли размеры — и настроение взлетело до небес.',npc:[{x:14,y:5,name:'Почтальон посылок',icon:'📦',text:'Посылка прибыла! Что именно стало причиной громкого «РАЗМЕРЫ КЕЛДЫЫЫЫЫ»?',choices:['Новый ноутбук','Заказанная одежда / размеры','Результат экзамена'],correct:1,explain:'Он радовался, что пришли размеры, а позже говорил про пополнение оверсайз-гардероба.',reward:'Golden Parcel'}]},
-{name:'WORLD 03 · INSIDE JOKES FOREST',title:'Лес внутренних шуток',bg:'#7caa89',ground:'#54866d',quest:'Найди тропу шуток. Поговори с Лесным NPC.',note:'«Мхмммм» оказалось не согласием, а временем на подумать.',npc:[{x:6,y:5,name:'Лесной тролль',icon:'🦊',text:'В переписке один короткий ответ вызвал целую дискуссию. Что означало «мхмммм»?',choices:['«Да, уже сделал»','«Я думаю»','«Не пиши мне»'],correct:1,explain:'Он объяснил: «Типо ойланп турганымго». Контекст важнее одного сообщения.',reward:'Мхмммм-токен'}]},
-{name:'WORLD 04 · DEBUGGING CITY',title:'Debugging City',bg:'#8ca9b9',ground:'#6d8da4',quest:'Почини сеть: ответь на вопрос о public/private IP.',note:'Computer Engineering встречается даже в романтическом лоре.',npc:[{x:12,y:4,name:'Network Engineer',icon:'🖥️',text:'Мини-экзамен. Как в вашем разговоре описали private IP?',choices:['Уникальный адрес в интернете','Работает в локальной сети и может повторяться','Всегда выдаётся только вручную'],correct:1,explain:'В чате объяснили: private работает внутри своей локальной сети и может повторяться.',reward:'Debugging Key'}]},
-{name:'WORLD 05 · THE FINAL QUEST',title:'Последний checkpoint',bg:'#b8a78c',ground:'#a48b6c',quest:'Пройди финальную проверку и открой Secret Room.',note:'Ваша история — не только большие слова. Это ещё и «ас болсын», помощь с ноутбуком и забота.',npc:[{x:10,y:4,name:'Final Boss · The Overthinker',icon:'👾',text:'Финальный вопрос. Когда Айғаным объяснила, что иногда ей нужно побыть одной, что ответил собеседник?',choices:['«Не мешаю, пока»','«Демалыс керек кезде айт. Я сразу пойму»','«Ты слишком много думаешь»'],correct:1,explain:'Он ответил: «Демалыс керек кезде айт. Я сразу пойму». Это и есть финальный ключ.',reward:'Secret Room unlocked'}]}
+const heroes=[['Trainer','🧢','Собирает подсказки'],['Explorer','🧭','Ищет детали'],['Pixel Mage','🪄','Читает между строк'],['Debugger','💻','Замечает мелочи']];
+const worlds=[
+{name:'01 · DAILY MOMENTS',sub:'Маленькие детали из обычного дня',qs:[
+{q:'27 октября кофе внезапно отменился. Что Айғаным решила выпить вместо него?',quote:'«кофе отмена» · «көк шай ішейін деп отырм»',a:['Зелёный чай','Горячий шоколад','Ещё одну чашку кофе','Просто воду'],c:0,why:'Она прямо написала: «көк шай ішейін деп отырм» — собиралась пить зелёный чай.'},
+{q:'Что Айғаным однажды забыла, из-за чего сама удивилась?',quote:'«прикинь ноут умытвр кеттвм»',a:['Наушники','Ноутбук','Зарядку','Студенческий билет'],c:1,why:'В сообщении она написала, что забыла ноутбук.'}]},
+{name:'02 · HER OWN WORDS',sub:'Узнай смысл её сообщений',qs:[
+{q:'Что она имела в виду под “societal battery”?',quote:'«…чтобы радужная болып жүру үшінде societal battery-ды зарядкалап туру керек коой»',a:['Ей нужно иногда побыть одной и восстановить силы','Она хочет купить новый телефон','Она не любит общаться вообще','Ей нужно больше кофе'],c:0,why:'Она объяснила, что иногда ей нужно немного уединения, чтобы восстановить социальную энергию.'},
+{q:'Какую просьбу она написала перед тем, как рассказать кое-что?',quote:'«бырдене айтсам айкайламацсн бп»',a:['Не перебивай меня сообщениями','Не кричи, когда я что-то скажу','Не задавай вопросов','Не смейся надо мной'],c:1,why:'Это её прямое сообщение: «если я что-то скажу, не кричи, пожалуйста».'}]},
+{name:'03 · CHAT MOMENTS',sub:'Вспомни конкретные эпизоды',qs:[
+{q:'На что Айғаным эмоционально пожаловалась: “МЕН ЖАНА АНГЫЕМДЫ АЯКТАТПАЙ ТАСТАГАНЫН НЕ”?',quote:'27 октября · разговор в чате',a:['Её не дождались после занятий','Ей не дали закончить рассказ','Кто-то удалил её сообщение','Её перебили во время игры'],c:1,why:'Она возмутилась, что её рассказ не дали закончить.'},
+{q:'Когда она объясняла, почему иногда отдаляется, чего она НЕ говорила?',quote:'«иногда менде бундай моменттер болып турады…»',a:['Иногда мне нравится побыть одной','Мне нужно перезагрузиться','Я могу устать от общения','Я хочу, чтобы все перестали со мной общаться навсегда'],c:3,why:'Она говорила о временной потребности в личном пространстве, а не о желании навсегда прекратить общение.'}]},
+{name:'04 · BETWEEN THE LINES',sub:'Не просто прочитать, а понять',qs:[
+{q:'Какой язык чаще всего слышен в её сообщениях?',quote:'В переписке встречаются фразы на русском и казахском, иногда в одном сообщении.',a:['Только русский','Только казахский','Русский и казахский вперемешку','В основном английский'],c:2,why:'Она свободно смешивает русский и казахский в повседневной переписке.'},
+{q:'Как лучше всего описать её сообщение про “societal battery”?',quote:'«…кішкене жекешеленбесем қиыналып қалам»',a:['Она объясняет свою потребность в личном пространстве','Она просит решить за неё проблему','Она сообщает, что переезжает','Она отменяет все планы навсегда'],c:0,why:'Она старается объяснить своё состояние и предупредить близкого человека, что ей иногда нужна пауза.'}]}
 ];
-let state={started:false,zone:0,x:3,y:7,hero:0,name:'Explorer',memories:[],items:[],ach:[],sound:true,answered:[],secret:false};
-const heroes=[['Engineer','🧑🏻‍🔧','Собирает мир из логики и терпения.'],['Hacker','🧑🏽‍💻','Находит короткий путь даже в длинном диалоге.'],['Explorer','🧢','Любит открывать новые территории.'],['Coffee Lover','☕','Знает, что кофе иногда лучше отменить.'],['Secret Character','🦊','Появляется, когда пройдены все миры.']];
-let chosen=2,keys={},last=0,toastTimer;
-function save(){localStorage.setItem('opu-save',JSON.stringify(state))}
-function load(){try{let s=JSON.parse(localStorage.getItem('opu-save'));if(s&&s.started){state={...state,...s};$('start').style.display='none';updateUI()}}catch(e){}}
-function sound(freq=600,dur=.07){if(!state.sound)return;try{let a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;o.type='square';g.gain.value=.035;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);o.stop(a.currentTime+dur)}catch(e){}}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1700)}
-function buildSelect(){ $('select').innerHTML=heroes.map((h,i)=>`<button class="char ${i===chosen?'selected':''}" data-hero="${i}"><span class="avatar">${h[1]}</span><b>${h[0]}</b><div style="font-size:9px;margin-top:5px">${h[2]}</div></button>`).join('');document.querySelectorAll('[data-hero]').forEach(b=>b.onclick=()=>{chosen=+b.dataset.hero;buildSelect()})}
-function updateUI(){let z=zones[state.zone];$('zoneLabel').textContent=z.name;$('status').textContent=`LV ${String(state.zone+1).padStart(2,'0')} · MEMORY ${state.memories.length}/5`;$('quest').textContent=state.zone<5?z.quest:'Все миры пройдены. Исследуй карту.';$('note').textContent=z.note;$('soundBtn').textContent=state.sound?'♫ ON':'♫ OFF'}
-function tile(x,y){if(x<0||y<0||x>=W||y>=H)return 1; // border walls + obstacles
-if(x===0||y===0||x===W-1||y===H-1)return 1;
-let obstacles=[ [4,3],[5,3],[4,4],[15,7],[16,7],[2,3],[3,3],[8,8],[9,8],[10,8],[17,3],[17,4] ];
-if(obstacles.some(a=>a[0]===x&&a[1]===y))return 1;
-return 0}
-function draw(){let z=zones[state.zone];ctx.fillStyle=z.bg;ctx.fillRect(0,0,640,360);
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){let px=x*TILE,py=y*TILE;ctx.fillStyle=z.ground;ctx.fillRect(px,py,TILE,TILE);if((x*7+y*11+state.zone)%9===0){ctx.fillStyle='#ffffff18';ctx.fillRect(px+5,py+7,3,3)}if(tile(x,y)){ctx.fillStyle=state.zone===3?'#526b79':'#386b57';ctx.fillRect(px+2,py+2,28,28);ctx.fillStyle='#9bb98a';ctx.fillRect(px+5,py+4,22,9);ctx.fillStyle='#284a43';ctx.fillRect(px+8,py+13,16,14)}}
- // pathways
- for(let i=1;i<19;i++){ctx.fillStyle='#d5c39a';ctx.fillRect(i*32,6*32,32,32)}
- // portal to next world
- ctx.fillStyle='#f3d47e';ctx.fillRect(18*32+6,4*32+2,20,28);ctx.fillStyle='#fff2c4';ctx.fillRect(18*32+11,4*32+7,10,18);
- // decorative trees
- [[2,2],[7,2],[13,2],[16,2],[3,8],[14,8],[17,8]].forEach(([x,y])=>{ctx.fillStyle='#315d4b';ctx.fillRect(x*32+4,y*32+6,24,22);ctx.fillStyle='#8fba82';ctx.fillRect(x*32+8,y*32+2,16,17);ctx.fillStyle='#765d46';ctx.fillRect(x*32+13,y*32+22,7,10)});
- z.npc.forEach(n=>{ctx.fillStyle='#253b43';ctx.fillRect(n.x*32+7,n.y*32+9,18,20);ctx.font='20px sans-serif';ctx.fillText(n.icon,n.x*32+5,n.y*32+24)});
- // memory sparkle
- if(!state.answered.includes(state.zone)){let sx=(state.zone*3+5)%16+2,sy=7;ctx.fillStyle='#ffe08b';ctx.fillRect(sx*32+12,sy*32+10,8,8);ctx.fillRect(sx*32+15,sy*32+5,2,18);ctx.fillRect(sx*32+7,sy*32+13,18,2)}
- // player
- let px=state.x*32+7,py=state.y*32+5;ctx.fillStyle='#1c3037';ctx.fillRect(px+2,py+7,18,22);ctx.fillStyle=['#d49c68','#b98dca','#e6c58b','#c88a55','#c4a2dc'][state.hero];ctx.fillRect(px+4,py+1,14,12);ctx.fillStyle='#fff';ctx.fillRect(px+6,py+5,3,3);ctx.fillRect(px+14,py+5,3,3);ctx.fillStyle='#26363b';ctx.fillRect(px+8,py+18,8,3);
- // sign
- ctx.fillStyle='#74583f';ctx.fillRect(32*2+8,32*5,16,20);ctx.fillStyle='#f5e8c4';ctx.fillRect(32*2+3,32*5-5,26,13);ctx.fillStyle='#26363b';ctx.font='7px monospace';ctx.fillText('SAVE',32*2+7,32*5+4);
-}
-function closeDialog(){ $('dialog').classList.remove('show');$('choices').innerHTML=''}
-function talk(){if($('dialog').classList.contains('show')){closeDialog();return}
-let z=zones[state.zone],n=z.npc[0],near=Math.abs(state.x-n.x)+Math.abs(state.y-n.y)<=2;
-if(near){openNPC(n);return}
-if(Math.abs(state.x-2)+Math.abs(state.y-5)<=2){dialog('SAVE POINT','Прогресс автоматически сохраняется в этом браузере.');return}
-if(state.x>=17&&state.y>=3&&state.y<=5){if(state.zone<4&&state.answered.includes(state.zone)){state.zone++;state.x=3;state.y=7;save();updateUI();toast('WORLD UNLOCKED!');sound(880,.2)}else if(state.zone===4&&state.answered.length===5){state.secret=true;showSecret()}else toast('Сначала выполни задание мира.');return}
-dialog('SYSTEM','Подойди ближе к персонажу или к светящемуся Memory Fragment.')}
-function dialog(who,say,choices=[]){$('who').textContent=who;$('say').textContent=say;$('choices').innerHTML='';$('dialog').classList.add('show');choices.forEach(c=>{let b=document.createElement('button');b.className='choice';b.textContent=c.label;b.onclick=c.fn;$('choices').appendChild(b)})}
-function openNPC(n){if(state.answered.includes(state.zone)){dialog(n.name,'Ты уже прошёл это испытание. «Не унываем» — двигаемся дальше.',[{label:'Окей, окей',fn:closeDialog}]);return}
-dialog(n.name,n.text,[{label:'Ответить',fn:()=>quiz(n)},{label:'Позже',fn:closeDialog}])}
-function quiz(n){
-  const options = n.choices.map((choice, index) => ({
-    label: choice,
-    fn: () => {
-      if (index === n.correct) {
-        state.answered.push(state.zone);
-        state.memories.push(n.reward);
-        state.items.push(n.reward);
-        const achievements = ['First Steps','Parcel Collector','Certified Tease','Network Wizard','Heart Debugger'];
-        state.ach.push(achievements[state.zone]);
-        save();
-        updateUI();
-        sound(900, .18);
-        dialog(
-          'CORRECT · QUEST COMPLETED',
-          n.explain + '\\n\\nПолучено: ' + n.reward,
-          [{
-            label: 'Продолжить',
-            fn: () => {
-              closeDialog();
-              if (state.zone === 4) {
-                state.secret = true;
-                showSecret();
-              } else {
-                toast('NEW MEMORY DISCOVERED!');
-              }
-            }
-          }]
-        );
-      } else {
-        sound(180, .14);
-        dialog(
-          'NOT QUITE…',
-          'Почти, но переписка говорит другое. Подумай ещё раз — здесь есть подсказка в самом вопросе.',
-          [
-            {label: 'Попробовать снова', fn: () => quiz(n)},
-            {label: 'Назад', fn: () => openNPC(n)}
-          ]
-        );
-      }
-    }
-  }));
-  dialog('MEMORY CHECK', n.text, options);
-}
-function showSecret(){dialog('SECRET ROOM UNLOCKED','Ты собрал(а) все пять фрагментов. В этой комнате нет выдуманных фотографий: экспорт переписки помечает вложения как отсутствующие. Но сами слова остались.\\n\\n«Демалыс керек кезде айт. Я сразу пойму».\\n\\nКейде ең мықты magic — бір-біріңді түсіну.',[{label:'Открыть коллекцию',fn:()=>{closeDialog();showModal('secret')}},{label:'Остаться здесь',fn:closeDialog}]);toast('SECRET ROOM UNLOCKED')}
-function move(dx,dy){if($('dialog').classList.contains('show')||$('modal').classList.contains('show')||!state.started)return;let nx=state.x+dx,ny=state.y+dy;if(!tile(nx,ny)){state.x=nx;state.y=ny;save();sound(260,.025)}if(state.x>=17&&state.y>=3&&state.y<=5&&state.answered.includes(state.zone))toast('Нажми E, чтобы перейти');draw()}
-function showModal(type){let box=$('modalbox');let title='',body='';
-if(type==='bag'){title='INVENTORY';body=state.items.length?'<div class="itemgrid">'+state.items.map((x,i)=>`<div class="item"><strong>✦ ${x}</strong>Memory item · найдено в мире ${i+1}</div>`).join('')+'</div>':'<p>Пока пусто. Исследуй мир и поговори с NPC.</p>'}
-if(type==='ach'){title='ACHIEVEMENTS';body=state.ach.length?'<ul>'+state.ach.map(x=>'<li>🏅 '+x+'</li>').join('')+'</ul>':'<p>Первые достижения ждут тебя.</p>'}
-if(type==='map'){title='WORLD MAP';body='<div class="itemgrid">'+zones.map((z,i)=>`<div class="item"><strong>${i+1}. ${z.title}</strong>${state.answered.includes(i)?'✓ QUEST COMPLETE':i<=state.zone?'UNLOCKED':'🔒 LOCKED'}</div>`).join('')+'</div>'}
-if(type==='secret'){title='SECRET ROOM';body='<p>Пять фрагментов памяти собраны.</p><blockquote>«Демалыс керек кезде айт. Я сразу пойму»</blockquote><p>В экспорте чата некоторые фото, видео и аудио недоступны. Поэтому здесь — только подтверждённые сообщения, без выдуманных медиа.</p><p><b>Final achievement: OUR LITTLE UNIVERSE</b></p>'}
-box.innerHTML=`<h2>${title}</h2>${body}<div style="margin-top:14px"><button class="btn alt" id="closeModal">CLOSE</button></div>`;$('modal').classList.add('show');$('closeModal').onclick=()=>$('modal').classList.remove('show')}
-document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e'||k==='enter'||k===' '){talk();return}if(k==='m'){showModal('map');return}if(k==='i'){showModal('bag');return}if(k==='escape'){closeDialog();$('modal').classList.remove('show');return}let d={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(d)move(...d)});
-let repeat;document.querySelectorAll('[data-move]').forEach(b=>{let d=b.dataset.move,vec={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[d];b.addEventListener('pointerdown',e=>{e.preventDefault();move(...vec);repeat=setInterval(()=>move(...vec),150)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(repeat)))});
-$('touchInteract').onclick=talk;$('bagBtn').onclick=()=>showModal('bag');$('achBtn').onclick=()=>showModal('ach');$('mapBtn').onclick=()=>showModal('map');$('soundBtn').onclick=()=>{state.sound=!state.sound;updateUI();save()};$('resetBtn').onclick=()=>{if(confirm('Начать игру заново? Текущий прогресс будет удалён.')){localStorage.removeItem('opu-save');location.reload()}};
-$('startBtn').onclick=()=>{state.started=true;state.hero=chosen;state.name=$('playerName').value.trim()||heroes[chosen][0];save();$('start').style.display='none';updateUI();toast('GOOD LUCK, '+state.name.toUpperCase()+'!');sound(700,.16)};
-buildSelect();load();updateUI();function loop(){draw();requestAnimationFrame(loop)}loop();
+let hero=0,name='Player',index=0,world=0,xp=0,answered=[],wrong=0,locked=false;
+function stats(){ $('xp').textContent='XP '+String(xp).padStart(3,'0');$('hearts').textContent='♥ '.repeat(Math.max(0,3-wrong))+'♡ '.repeat(Math.min(3,wrong));}
+function start(){let s=`<div class="center"><div class="eyebrow">WELCOME, TRAINER</div><h1 class="title">HOW WELL DO YOU KNOW AIGANYM?</h1><p class="lead">Это не тест на отношения. Это маленькое приключение по её сообщениям: детали, привычки, фразы и моменты, которые легко пропустить.</p><p class="lead"><b>Выбери персонажа:</b></p><div class="hero-select">${heroes.map((h,i)=>`<button class="hero ${i===hero?'active':''}" data-hero="${i}"><span>${h[1]}</span><b>${h[0]}</b><div class="tag">${h[2]}</div></button>`).join('')}</div><input class="name" id="playerName" maxlength="16" placeholder="Твоё игровое имя" value="${name==='Player'?'':name}"><p><button class="btn" id="begin">START QUEST ▶</button></p><p class="tag">4 мира · 8 вопросов · реальные фрагменты переписки</p></div>`;$('screen').innerHTML=s;document.querySelectorAll('[data-hero]').forEach(b=>b.onclick=()=>{hero=+b.dataset.hero;start()});$('begin').onclick=()=>{name=$('playerName').value.trim()||'Trainer';world=0;index=0;xp=0;wrong=0;answered=[];stats();showQuestion()}}
+function showQuestion(){locked=false;let q=worlds[world].qs[index];let total=worlds.reduce((n,w)=>n+w.qs.length,0),done=answered.length;let html=`<div class="eyebrow">${worlds[world].name} · ${worlds[world].sub}</div><div class="progress"><div style="width:${done/total*100}%"></div></div><div class="qmeta">PLAYER: ${esc(name)} · QUESTION ${done+1}/${total}</div><div class="question-card"><div class="qmeta">MEMORY LOG</div><div class="question">${q.q}</div><div class="quote">${q.quote}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><div class="feedback" id="feedback"></div></div><div class="tag">Выбери один вариант. После ответа появится фрагмент переписки.</div>`;$('screen').innerHTML=html;document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answer(+b.dataset.answer));stats()}
+function answer(choice){if(locked)return;locked=true;let q=worlds[world].qs[index],ok=choice===q.c;document.querySelectorAll('[data-answer]').forEach(b=>{b.disabled=true;let i=+b.dataset.answer;if(i===q.c)b.classList.add('correct');if(i===choice&&!ok)b.classList.add('wrong')});if(ok)xp+=100;else wrong=Math.min(3,wrong+1);answered.push({world,index,ok});stats();let f=$('feedback');f.classList.add('show');f.innerHTML=(ok?'✓ CORRECT! +100 XP':'✕ НЕ СОВСЕМ. Правильный ответ подсвечен.')+'<br>'+q.why+`<small>Фрагмент переписки: ${q.quote}</small><p style="text-align:right;margin:12px 0 0"><button class="btn alt" id="next">${index===worlds[world].qs.length-1?(world===worlds.length-1?'SEE RESULT':'NEXT WORLD'):'NEXT ▶'}</button></p>`;$('next').onclick=next}
+function next(){index++;if(index>=worlds[world].qs.length){world++;index=0;if(world>=worlds.length){result();return}worldIntro();return}showQuestion()}
+function worldIntro(){$('screen').innerHTML=`<div class="center"><div class="eyebrow">WORLD UNLOCKED</div><h2 class="title">${worlds[world].name}</h2><p class="lead">${worlds[world].sub}</p><p style="font-size:54px">${['🌿','📨','🌙','✨'][world]}</p><p class="lead">Готов проверить, насколько внимательно ты читаешь её сообщения?</p><button class="btn" id="go">ENTER WORLD ▶</button></div>`;$('go').onclick=showQuestion}
+function result(){let total=worlds.reduce((n,w)=>n+w.qs.length,0),pct=Math.round(answered.filter(a=>a.ok).length/total*100),rank=pct>=90?'AIGANYM EXPERT':pct>=75?'CLOSE OBSERVER':pct>=50?'GETTING CLOSER':pct>=25?'MESSAGE READER':'NEW PLAYER';$('screen').innerHTML=`<div class="center"><div class="eyebrow">QUEST COMPLETE</div><h1 class="title">YOU MADE IT, ${esc(name.toUpperCase())}!</h1><div class="result">${pct}%<br>${rank}</div><p class="lead">Правильных ответов: <b>${answered.filter(a=>a.ok).length} из ${total}</b><br>Получено XP: <b>${xp}</b></p><p class="lead">Теперь ты знаешь чуть больше о её словах, привычках и маленьких деталях. Но главное — продолжай замечать то, что она рассказывает.</p><p><button class="btn" id="again">PLAY AGAIN ↻</button> <button class="btn alt" id="mapEnd">VIEW MAP</button></p><div class="tag">AIGANYM QUEST · made from real chat fragments</div></div>`;$('again').onclick=start;$('mapEnd').onclick=map}
+function map(){let html=`<div class="eyebrow">WORLD MAP</div><h2 class="title">AIGANYM'S MESSAGEVERSE</h2><p class="lead">Четыре главы о ней — не о нём.</p><div class="mapgrid">${worlds.map((w,i)=>`<div class="world ${i<world?'done':''}"><strong>${w.name}</strong><span>${w.sub}<br>${i<world?'✓ COMPLETED':i===world?'▶ CURRENT':'🔒 LOCKED'}</span></div>`).join('')}</div><p class="center"><button class="btn alt" id="back">BACK TO GAME</button></p>`;$('screen').innerHTML=html;$('back').onclick=()=>world>=worlds.length?result():world===0&&answered.length===0?start():showQuestion()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('mapBtn').onclick=map;start();
 })();
 </script></body></html>
