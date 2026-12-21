@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>OUR PIXEL UNIVERSE — A little RPG made from our story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&display=swap');
+:root{--ink:#17252c;--cream:#f6edda;--mint:#a9d6bd;--blue:#7ca9c2;--gold:#f2c66d;--dark:#253b43}
+*{box-sizing:border-box}body{margin:0;background:#18272e;color:var(--cream);font-family:'Nunito',sans-serif;min-height:100vh;display:grid;place-items:center;padding:14px}
+button{font:inherit;cursor:pointer;border:0}.shell{width:min(1040px,100%);background:#243940;border:5px solid #101b20;box-shadow:0 0 0 4px #4f6c6d,0 18px 60px #0008;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 4px 12px}.logo{font:10px 'Press Start 2P';line-height:1.8;color:#f4d18a}.sub{font-size:12px;color:#b8d0c7}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{background:#e9d7ad;color:#26363b;padding:9px 12px;border:3px solid #9d895f;box-shadow:0 3px 0 #0f1d22;font-weight:900;font-size:12px}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0f1d22}.btn.alt{background:#9ec8b4;border-color:#648c79}.btn.dark{background:#405a61;color:#fff;border-color:#18272e}
+.game-wrap{position:relative;background:#8bb4a1;border:5px solid #101b20;overflow:hidden;aspect-ratio:16/9;min-height:260px}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+.hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}.pill{background:#17252cdd;border:2px solid #e9d7ad;padding:7px 9px;font:8px 'Press Start 2P';line-height:1.7;max-width:48%}
+.dialog{position:absolute;left:3%;right:3%;bottom:3%;background:#f4ead2;color:#26363b;border:4px solid #18272e;box-shadow:0 4px 0 #0007;padding:13px;min-height:96px;display:none}.dialog.show{display:block}.who{font:9px 'Press Start 2P';color:#547c70;margin-bottom:9px}.say{font-size:14px;font-weight:800;line-height:1.45;white-space:pre-line}.choices{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.choice{background:#d5e5d6;border:2px solid #688b7a;padding:7px 10px;color:#1f3539;font-weight:900;font-size:12px}
+.bottom{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin-top:10px}.panel{background:#1a2b31;border:3px solid #405a61;padding:10px;min-height:85px}.panel h3{font:8px 'Press Start 2P';color:#f2c66d;margin:0 0 10px}.panel p{font-size:12px;line-height:1.45;margin:4px 0;color:#d8e5d9}.keys{font-size:11px;color:#b9d1c6;line-height:1.6}
+#start{position:absolute;inset:0;background:linear-gradient(#17252cdd,#17252ceF);display:flex;align-items:center;justify-content:center;padding:18px;z-index:4}.startcard{max-width:650px;text-align:center}.startcard h1{font:clamp(14px,2vw,22px) 'Press Start 2P';line-height:1.7;color:#f2c66d}.startcard p{line-height:1.6;color:#e6e5d5}.select{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}.char{width:105px;background:#304950;color:#fff;border:3px solid #607b7a;padding:8px}.char.selected{border-color:#f2c66d;background:#49645d}.avatar{font-size:31px;display:block;margin-bottom:5px}.char b{font-size:11px}.nameinput{background:#f6edda;border:3px solid #8a9e8a;padding:9px;width:190px;font-weight:800}
+.modal{position:absolute;inset:0;background:#101b20dd;z-index:5;display:none;place-items:center;padding:15px}.modal.show{display:grid}.modalbox{background:#f4ead2;color:#26363b;border:4px solid #17252c;padding:16px;max-width:600px;width:100%;max-height:90%;overflow:auto}.modalbox h2{font:12px 'Press Start 2P';line-height:1.7;color:#537e6c}.modalbox p,.modalbox li{font-size:13px;line-height:1.5}.itemgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.item{background:#d9e7d8;border:2px solid #7d9d87;padding:9px;font-size:12px}.item strong{display:block;margin-bottom:4px}.mobile{display:none;justify-content:space-between;align-items:center;margin-top:8px}.dpad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,38px);gap:4px}.dpad button,.interact{background:#9fc7b3;color:#1a3035;border:3px solid #5c8373;font-weight:900}.dpad button:nth-child(1){grid-column:2}.dpad button:nth-child(2){grid-column:1;grid-row:2}.dpad button:nth-child(3){grid-column:2;grid-row:2}.dpad button:nth-child(4){grid-column:3;grid-row:2}.interact{padding:10px 18px}.toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:#17252cee;border:3px solid #f2c66d;padding:12px;font:9px 'Press Start 2P';line-height:1.7;text-align:center;display:none;z-index:3}.toast.show{display:block}
+@media(max-width:650px){body{padding:0}.shell{border-width:3px;padding:7px}.logo{font-size:8px}.game-wrap{aspect-ratio:4/3;min-height:300px}.bottom{grid-template-columns:1fr 1fr}.bottom .panel:last-child{grid-column:1/-1}.mobile{display:flex}.dialog{min-height:105px}.say{font-size:13px}.pill{font-size:7px}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div><div class="logo">OUR PIXEL UNIVERSE</div><div class="sub">A little RPG about me & us · build 02</div></div><div class="actions">
+<button class="btn" id="mapBtn">MAP</button><button class="btn" id="bagBtn">INVENTORY</button><button class="btn" id="achBtn">ACHIEVEMENTS</button><button class="btn dark" id="soundBtn">♫ ON</button><button class="btn dark" id="resetBtn">RESET</button></div></header>
+<div class="game-wrap"><canvas id="game" width="640" height="360"></canvas>
+<div class="hud"><div class="pill" id="zoneLabel">WORLD 01 · THE BEGINNING</div><div class="pill" id="status">LV 01 · MEMORY 0/5</div></div>
+<div class="toast" id="toast"></div>
+<div class="dialog" id="dialog"><div class="who" id="who"></div><div class="say" id="say"></div><div class="choices" id="choices"></div></div>
+<div id="start"><div class="startcard"><h1>WELCOME TO<br>OUR PIXEL UNIVERSE</h1><p>Одна переписка. Несколько миров. На этот раз вопросы — об Айғаным и о нас.</p><p><b>Выбери своего героя</b></p><div class="select" id="select"></div><p><input class="nameinput" id="playerName" maxlength="14" placeholder="Имя персонажа" value="Нурадыл"></p><button class="btn alt" id="startBtn">START ADVENTURE ▶</button><p style="font-size:10px">Управление: WASD / стрелки · E или Enter — взаимодействие</p></div></div>
+<div class="modal" id="modal"><div class="modalbox" id="modalbox"></div></div>
+</div>
+<div class="mobile"><div class="dpad"><button data-move="up">▲</button><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div><button class="interact" id="touchInteract">TALK / ACTION</button></div>
+<div class="bottom">
+<section class="panel"><h3>ACTIVE QUEST</h3><p id="quest">Поговори с хранителем у входа.</p></section>
+<section class="panel"><h3>FIELD NOTES</h3><p id="note">Иногда главное задание — просто быть рядом и не мешать отдыхать.</p></section>
+<section class="panel"><h3>CONTROLS</h3><div class="keys">WASD / ← ↑ ↓ → — move<br>E / Enter / Space — talk · M — map · I — inventory</div></section>
+</div></main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const TILE=32, W=20,H=11;
+const zones=[
+{name:'WORLD 01 · VIS MEA',title:'Площадь первого сообщения',bg:'#8bb4a1',ground:'#7aa98e',quest:'Поговори с Хранителем имён и вспомни главное прозвище Айғаным.',note:'Иногда одно прозвище говорит больше, чем целая страница сообщений.',npc:[{x:9,y:4,name:'Хранитель имён',icon:'✨',text:'Сначала было обычное «Туснднба сен лабканы». А какое особое прозвище закрепилось именно за Айғаным — про её силу?',choices:['Luna mea','Vis mea','Terra nova'],correct:1,explain:'Да, «Vis mea» — «моя сила». А ещё были Айха, хлопушка, токаш, родя и вайф. Всё началось с глубоких разговоров в конце октября.',reward:'Печать «Vis mea»'}]},
+{name:'WORLD 02 · QUIET COURAGE',title:'Двор тихой опоры',bg:'#a9b9a2',ground:'#8ca58b',quest:'Поговори с Хранителем секрета и вспомни, что Айғаным бережёт втайне.',note:'Самое ценное в чате — то, о чём не рассказывают всем подряд.',npc:[{x:14,y:5,name:'Хранитель секрета',icon:'🌙',text:'Не всё видно снаружи. Какую важную и личную часть своей жизни Айғаным пока держит в секрете от семьи?',choices:['То, что она читает намаз','Перевод в другой университет','Переезд в другой город'],correct:0,explain:'Да — она доверяет тебе то, что скрывает даже дома. Помнить и бережно к этому относиться важнее любых красивых слов.',reward:'Тихий свет'}]},
+{name:'WORLD 03 · PAPER & CALLS',title:'Переулок писем и ночей',bg:'#7caa89',ground:'#54866d',quest:'Найди Почтальона и вспомни вашу тёплую традицию.',note:'Ночные звонки по 3–5 часов, «мхмммм» и одно обещание на бумаге.',npc:[{x:6,y:5,name:'Ночной почтальон',icon:'💌',text:'О нас. Кроме долгих ночных звонков по 3–5 часов, о какой тёплой традиции вы договорились в ноябре?',choices:['Писать рецензии на фильмы','Не списываться до экзаменов','Обмениваться бумажными письмами от руки'],correct:2,explain:'Точно! Договор про бумажные письма от руки. В потоке быстрых сообщений настоящее письмо — отдельный вид магии.',reward:'Конверт от руки'}]},
+{name:'WORLD 04 · SHIELDS & CARE',title:'Мост через щиты',bg:'#8ca9b9',ground:'#6d8da4',quest:'Поговори с Союзником доверия и вспомни честный разговор 30 ноября.',note:'«Щиты» и «чемодан» — не равнодушие, а страх снова стать уязвимой.',npc:[{x:12,y:4,name:'Союзник доверия',icon:'🛡️',text:'Когда Айғаным боится боли, она вспоминает про «щиты» и «чемодан». А чего ей особенно не хватало, о чём она честно сказала 30 ноября?',choices:['Более длинных сообщений про игры','Живого интереса к ней самой, а не роли «психолога»','Новых примеров по сетям и DHCP/NAT'],correct:1,explain:'Она устала чувствовать себя «интервьюером» и «психологом». Ей так же важно, чтобы спрашивали о ней, слушали её и были рядом.',reward:'Ключ доверия'}]},
+{name:'WORLD 05 · US & CHECKPOINT',title:'Последний checkpoint',bg:'#b8a78c',ground:'#a48b6c',quest:'Пройди финальный вопрос о нас и открой Secret Room.',note:'Мы не только про лабки, Computer Networks, Software Engineering и OCaml — мы про умение слышать друг друга.',npc:[{x:10,y:4,name:'Final Boss · Silence',icon:'🫀',text:'Финальный вопрос о нас. Когда в начале декабря стало тяжело («тең теңімен»), что на самом деле вернуло тепло между нами?',choices:['Живой разговор и звонок 7 декабря','Пауза и полное молчание до каникул','Сделать вид, что ничего не произошло'],correct:0,explain:'Да. Именно живой разговор и звонок 7 декабря сменили напряжение на тепло и благодарность. Не прятаться, а говорить и слышать друг друга.',reward:'Наш общий чекпоинт'}]}
+];
+let state={started:false,zone:0,x:3,y:7,hero:0,name:'Explorer',memories:[],items:[],ach:[],sound:true,answered:[],secret:false};
+const heroes=[['Engineer','🧑🏻‍🔧','Собирает мир из логики и терпения.'],['Hacker','🧑🏽‍💻','Находит короткий путь даже в длинном диалоге.'],['Explorer','🧢','Любит открывать новые территории.'],['Coffee Lover','☕','Знает, что кофе иногда лучше отменить.'],['Secret Character','🦊','Появляется, когда пройдены все миры.']];
+let chosen=2,keys={},last=0,toastTimer;
+function save(){localStorage.setItem('opu-save-v2',JSON.stringify(state))}
+function load(){try{let s=JSON.parse(localStorage.getItem('opu-save-v2'));if(s&&s.started){state={...state,...s};$('start').style.display='none';updateUI()}}catch(e){}}
+function sound(freq=600,dur=.07){if(!state.sound)return;try{let a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;o.type='square';g.gain.value=.035;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);o.stop(a.currentTime+dur)}catch(e){}}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1700)}
+function buildSelect(){ $('select').innerHTML=heroes.map((h,i)=>`<button class="char ${i===chosen?'selected':''}" data-hero="${i}"><span class="avatar">${h[1]}</span><b>${h[0]}</b><div style="font-size:9px;margin-top:5px">${h[2]}</div></button>`).join('');document.querySelectorAll('[data-hero]').forEach(b=>b.onclick=()=>{chosen=+b.dataset.hero;buildSelect()})}
+function updateUI(){let z=zones[state.zone];$('zoneLabel').textContent=z.name;$('status').textContent=`LV ${String(state.zone+1).padStart(2,'0')} · MEMORY ${state.memories.length}/5`;$('quest').textContent=state.zone<5?z.quest:'Все миры пройдены. Исследуй карту.';$('note').textContent=z.note;$('soundBtn').textContent=state.sound?'♫ ON':'♫ OFF'}
+function tile(x,y){if(x<0||y<0||x>=W||y>=H)return 1; // border walls + obstacles
+if(x===0||y===0||x===W-1||y===H-1)return 1;
+let obstacles=[ [4,3],[5,3],[4,4],[15,7],[16,7],[2,3],[3,3],[8,8],[9,8],[10,8],[17,3],[17,4] ];
+if(obstacles.some(a=>a[0]===x&&a[1]===y))return 1;
+return 0}
+function draw(){let z=zones[state.zone];ctx.fillStyle=z.bg;ctx.fillRect(0,0,640,360);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let px=x*TILE,py=y*TILE;ctx.fillStyle=z.ground;ctx.fillRect(px,py,TILE,TILE);if((x*7+y*11+state.zone)%9===0){ctx.fillStyle='#ffffff18';ctx.fillRect(px+5,py+7,3,3)}if(tile(x,y)){ctx.fillStyle=state.zone===3?'#526b79':'#386b57';ctx.fillRect(px+2,py+2,28,28);ctx.fillStyle='#9bb98a';ctx.fillRect(px+5,py+4,22,9);ctx.fillStyle='#284a43';ctx.fillRect(px+8,py+13,16,14)}}
+ // pathways
+ for(let i=1;i<19;i++){ctx.fillStyle='#d5c39a';ctx.fillRect(i*32,6*32,32,32)}
+ // portal to next world
+ ctx.fillStyle='#f3d47e';ctx.fillRect(18*32+6,4*32+2,20,28);ctx.fillStyle='#fff2c4';ctx.fillRect(18*32+11,4*32+7,10,18);
+ // decorative trees
+ [[2,2],[7,2],[13,2],[16,2],[3,8],[14,8],[17,8]].forEach(([x,y])=>{ctx.fillStyle='#315d4b';ctx.fillRect(x*32+4,y*32+6,24,22);ctx.fillStyle='#8fba82';ctx.fillRect(x*32+8,y*32+2,16,17);ctx.fillStyle='#765d46';ctx.fillRect(x*32+13,y*32+22,7,10)});
+ z.npc.forEach(n=>{ctx.fillStyle='#253b43';ctx.fillRect(n.x*32+7,n.y*32+9,18,20);ctx.font='20px sans-serif';ctx.fillText(n.icon,n.x*32+5,n.y*32+24)});
+ // memory sparkle
+ if(!state.answered.includes(state.zone)){let sx=(state.zone*3+5)%16+2,sy=7;ctx.fillStyle='#ffe08b';ctx.fillRect(sx*32+12,sy*32+10,8,8);ctx.fillRect(sx*32+15,sy*32+5,2,18);ctx.fillRect(sx*32+7,sy*32+13,18,2)}
+ // player
+ let px=state.x*32+7,py=state.y*32+5;ctx.fillStyle='#1c3037';ctx.fillRect(px+2,py+7,18,22);ctx.fillStyle=['#d49c68','#b98dca','#e6c58b','#c88a55','#c4a2dc'][state.hero];ctx.fillRect(px+4,py+1,14,12);ctx.fillStyle='#fff';ctx.fillRect(px+6,py+5,3,3);ctx.fillRect(px+14,py+5,3,3);ctx.fillStyle='#26363b';ctx.fillRect(px+8,py+18,8,3);
+ // sign
+ ctx.fillStyle='#74583f';ctx.fillRect(32*2+8,32*5,16,20);ctx.fillStyle='#f5e8c4';ctx.fillRect(32*2+3,32*5-5,26,13);ctx.fillStyle='#26363b';ctx.font='7px monospace';ctx.fillText('SAVE',32*2+7,32*5+4);
+}
+function closeDialog(){ $('dialog').classList.remove('show');$('choices').innerHTML=''}
+function talk(){if($('dialog').classList.contains('show')){closeDialog();return}
+let z=zones[state.zone],n=z.npc[0],near=Math.abs(state.x-n.x)+Math.abs(state.y-n.y)<=2;
+if(near){openNPC(n);return}
+if(Math.abs(state.x-2)+Math.abs(state.y-5)<=2){dialog('SAVE POINT','Прогресс автоматически сохраняется в этом браузере.');return}
+if(state.x>=17&&state.y>=3&&state.y<=5){if(state.zone<4&&state.answered.includes(state.zone)){state.zone++;state.x=3;state.y=7;save();updateUI();toast('WORLD UNLOCKED!');sound(880,.2)}else if(state.zone===4&&state.answered.length===5){state.secret=true;showSecret()}else toast('Сначала выполни задание мира.');return}
+dialog('SYSTEM','Подойди ближе к персонажу или к светящемуся Memory Fragment.')}
+function dialog(who,say,choices=[]){$('who').textContent=who;$('say').textContent=say;$('choices').innerHTML='';$('dialog').classList.add('show');choices.forEach(c=>{let b=document.createElement('button');b.className='choice';b.textContent=c.label;b.onclick=c.fn;$('choices').appendChild(b)})}
+function openNPC(n){if(state.answered.includes(state.zone)){dialog(n.name,'Ты уже прошёл это испытание. «Не унываем» — двигаемся дальше.',[{label:'Окей, окей',fn:closeDialog}]);return}
+dialog(n.name,n.text,[{label:'Ответить',fn:()=>quiz(n)},{label:'Позже',fn:closeDialog}])}
+function quiz(n){
+  const options = n.choices.map((choice, index) => ({
+    label: choice,
+    fn: () => {
+      if (index === n.correct) {
+        state.answered.push(state.zone);
+        state.memories.push(n.reward);
+        state.items.push(n.reward);
+        const achievements = ['Keeper of Names','Quiet Listener','Paper Letter Pact','Shield Listener','Heart Debugger'];
+        state.ach.push(achievements[state.zone]);
+        save();
+        updateUI();
+        sound(900, .18);
+        dialog(
+          'CORRECT · QUEST COMPLETED',
+          n.explain + '\n\nПолучено: ' + n.reward,
+          [{
+            label: 'Продолжить',
+            fn: () => {
+              closeDialog();
+              if (state.zone === 4) {
+                state.secret = true;
+                showSecret();
+              } else {
+                toast('NEW MEMORY DISCOVERED!');
+              }
+            }
+          }]
+        );
+      } else {
+        sound(180, .14);
+        dialog(
+          'NOT QUITE…',
+          'Почти, но переписка говорит другое. Подумай ещё раз — здесь есть подсказка в самом вопросе.',
+          [
+            {label: 'Попробовать снова', fn: () => quiz(n)},
+            {label: 'Назад', fn: () => openNPC(n)}
+          ]
+        );
+      }
+    }
+  }));
+  dialog('MEMORY CHECK', n.text, options);
+}
+function showSecret(){dialog('SECRET ROOM UNLOCKED','Ты прошёл все пять миров — про меня и про нас.\n\nВ этой комнате не только шутки, но и то, что делает нас настоящими: «Vis mea», бумажные письма от руки, ночные звонки и умение слышать друг друга.\n\n«Демалыс керек кезде айт. Я сразу пойму».\nКейде ең мықты magic — бір-біріңді түсіну.',[{label:'Открыть секрет',fn:()=>{closeDialog();showModal('secret')}},{label:'Остаться здесь',fn:closeDialog}]);toast('SECRET ROOM UNLOCKED')}
+function move(dx,dy){if($('dialog').classList.contains('show')||$('modal').classList.contains('show')||!state.started)return;let nx=state.x+dx,ny=state.y+dy;if(!tile(nx,ny)){state.x=nx;state.y=ny;save();sound(260,.025)}if(state.x>=17&&state.y>=3&&state.y<=5&&state.answered.includes(state.zone))toast('Нажми E, чтобы перейти');draw()}
+function showModal(type){let box=$('modalbox');let title='',body='';
+if(type==='bag'){title='INVENTORY';body=state.items.length?'<div class="itemgrid">'+state.items.map((x,i)=>`<div class="item"><strong>✦ ${x}</strong>Memory item · найдено в мире ${i+1}</div>`).join('')+'</div>':'<p>Пока пусто. Исследуй мир и поговори с NPC.</p>'}
+if(type==='ach'){title='ACHIEVEMENTS';body=state.ach.length?'<ul>'+state.ach.map(x=>'<li>🏅 '+x+'</li>').join('')+'</ul>':'<p>Первые достижения ждут тебя.</p>'}
+if(type==='map'){title='WORLD MAP';body='<div class="itemgrid">'+zones.map((z,i)=>`<div class="item"><strong>${i+1}. ${z.title}</strong>${state.answered.includes(i)?'✓ QUEST COMPLETE':i<=state.zone?'UNLOCKED':'🔒 LOCKED'}</div>`).join('')+'</div>'}
+if(type==='secret'){title='SECRET ROOM';body='<p>Пять фрагментов о нас собраны.</p><blockquote>«Демалыс керек кезде айт. Я сразу пойму»</blockquote><p>Помни: я не только «щиты» и «психолог», я — «Vis mea», человек, которому тоже важны внимание, вопросы о моей жизни и живое тепло.</p><p><b>Final achievement: OUR LITTLE UNIVERSE</b></p>'}
+if(type==='reset'){title='RESET GAME';body='<p>Начать игру заново? Текущий прогресс будет удалён.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="confirmReset">ДА, СБРОСИТЬ</button></div>'}box.innerHTML=`<h2>${title}</h2>${body}<div style="margin-top:14px"><button class="btn alt" id="closeModal">CLOSE</button></div>`;$('modal').classList.add('show');$('closeModal').onclick=()=>$('modal').classList.remove('show');const cr=$('confirmReset');if(cr)cr.onclick=()=>{try{localStorage.removeItem('opu-save-v2')}catch(e){}location.reload()}}
+document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e'||k==='enter'||k===' '){talk();return}if(k==='m'){showModal('map');return}if(k==='i'){showModal('bag');return}if(k==='escape'){closeDialog();$('modal').classList.remove('show');return}let d={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(d)move(...d)});
+let repeat;document.querySelectorAll('[data-move]').forEach(b=>{let d=b.dataset.move,vec={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[d];b.addEventListener('pointerdown',e=>{e.preventDefault();move(...vec);repeat=setInterval(()=>move(...vec),150)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(repeat)))});
+$('touchInteract').onclick=talk;$('bagBtn').onclick=()=>showModal('bag');$('achBtn').onclick=()=>showModal('ach');$('mapBtn').onclick=()=>showModal('map');$('soundBtn').onclick=()=>{state.sound=!state.sound;updateUI();save()};$('resetBtn').onclick=()=>{showModal('reset')};
+$('startBtn').onclick=()=>{state.started=true;state.hero=chosen;state.name=$('playerName').value.trim()||heroes[chosen][0];save();$('start').style.display='none';updateUI();toast('GOOD LUCK, '+state.name.toUpperCase()+'!');sound(700,.16)};
+buildSelect();load();updateUI();function loop(){draw();requestAnimationFrame(loop)}loop();
+})();
+</script></body></html>
