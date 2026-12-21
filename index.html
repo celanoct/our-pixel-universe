@@ -86,7 +86,50 @@ dialog('SYSTEM','Подойди ближе к персонажу или к св�
 function dialog(who,say,choices=[]){$('who').textContent=who;$('say').textContent=say;$('choices').innerHTML='';$('dialog').classList.add('show');choices.forEach(c=>{let b=document.createElement('button');b.className='choice';b.textContent=c.label;b.onclick=c.fn;$('choices').appendChild(b)})}
 function openNPC(n){if(state.answered.includes(state.zone)){dialog(n.name,'Ты уже прошёл это испытание. «Не унываем» — двигаемся дальше.',[{label:'Окей, окей',fn:closeDialog}]);return}
 dialog(n.name,n.text,[{label:'Ответить',fn:()=>quiz(n)},{label:'Позже',fn:closeDialog}])}
-function quiz(n){dialog('MEMORY CHECK',n.text,n.choices.map((c,i)=>({label:c,fn:()=>{if(i===n.correct){state.answered.push(state.zone);state.memories.push(n.reward);state.items.push(n.reward);let a=['First Steps','Parcel Collector','Certified Tease','Network Wizard','Heart Debugger'][state.zone];state.ach.push(a);save();updateUI();sound(900,.18);dialog('CORRECT · QUEST COMPLETED',n.explain+'\\n\\nПолучено: '+n.reward,[{label:'Продолжить',fn:()=>{closeDialog();if(state.zone===4){state.secret=true;showSecret()}else toast('NEW MEMORY DISCOVERED!')}}])}else{sound(180,.14);dialog('NOT QUITE…', 'Почти, но переписка говорит другое. Подумай ещё раз — здесь есть подсказка в самом вопросе.',[{label:'Попробовать снова',fn:()=>quiz(n)},{label:'Назад',fn:()=>openNPC(n)}])}}}))}
+function quiz(n){
+  const options = n.choices.map((choice, index) => ({
+    label: choice,
+    fn: () => {
+      if (index === n.correct) {
+        state.answered.push(state.zone);
+        state.memories.push(n.reward);
+        state.items.push(n.reward);
+        const achievements = ['First Steps','Parcel Collector','Certified Tease','Network Wizard','Heart Debugger'];
+        state.ach.push(achievements[state.zone]);
+        save();
+        updateUI();
+        sound(900, .18);
+        dialog(
+          'CORRECT · QUEST COMPLETED',
+          n.explain + '\\n\\nПолучено: ' + n.reward,
+          [{
+            label: 'Продолжить',
+            fn: () => {
+              closeDialog();
+              if (state.zone === 4) {
+                state.secret = true;
+                showSecret();
+              } else {
+                toast('NEW MEMORY DISCOVERED!');
+              }
+            }
+          }]
+        );
+      } else {
+        sound(180, .14);
+        dialog(
+          'NOT QUITE…',
+          'Почти, но переписка говорит другое. Подумай ещё раз — здесь есть подсказка в самом вопросе.',
+          [
+            {label: 'Попробовать снова', fn: () => quiz(n)},
+            {label: 'Назад', fn: () => openNPC(n)}
+          ]
+        );
+      }
+    }
+  }));
+  dialog('MEMORY CHECK', n.text, options);
+}
 function showSecret(){dialog('SECRET ROOM UNLOCKED','Ты собрал(а) все пять фрагментов. В этой комнате нет выдуманных фотографий: экспорт переписки помечает вложения как отсутствующие. Но сами слова остались.\\n\\n«Демалыс керек кезде айт. Я сразу пойму».\\n\\nКейде ең мықты magic — бір-біріңді түсіну.',[{label:'Открыть коллекцию',fn:()=>{closeDialog();showModal('secret')}},{label:'Остаться здесь',fn:closeDialog}]);toast('SECRET ROOM UNLOCKED')}
 function move(dx,dy){if($('dialog').classList.contains('show')||$('modal').classList.contains('show')||!state.started)return;let nx=state.x+dx,ny=state.y+dy;if(!tile(nx,ny)){state.x=nx;state.y=ny;save();sound(260,.025)}if(state.x>=17&&state.y>=3&&state.y<=5&&state.answered.includes(state.zone))toast('Нажми E, чтобы перейти');draw()}
 function showModal(type){let box=$('modalbox');let title='',body='';
